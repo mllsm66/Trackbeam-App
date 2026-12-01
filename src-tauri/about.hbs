@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <title>Lizenzen – Trackbeam</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body { -webkit-user-select: text; user-select: text; }
+    main { gap: 12px; }
+    h1 { font-size: 17px; margin: 0; }
+    h2 { margin-top: 8px; }
+    h3 { font-size: 13px; margin: 0 0 4px; }
+    ul { margin: 4px 0; padding-left: 18px; }
+    .license { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+    pre { white-space: pre-wrap; font-size: 11px; margin: 8px 0 0; color: var(--muted); }
+    a { color: var(--accent); }
+  </style>
+</head>
+<body>
+<main>
+  <p><a href="index.html">← Zurück zu den Einstellungen</a></p>
+  <h1>Lizenzen</h1>
+
+  <h2>Trackbeam</h2>
+  <div class="license">
+<pre>MIT License
+
+Copyright (c) 2026 Ben (mllsm66)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.</pre>
+  </div>
+
+  <h2>Open-Source-Bibliotheken</h2>
+  <p>Trackbeam enthält die folgenden Bibliotheken. Die Rust-Standardbibliothek steht unter MIT oder Apache-2.0; beide Texte stehen unten.</p>
+  <ul>
+    {{#each overview}}<li>{{name}} ({{count}})</li>
+    {{/each}}
+  </ul>
+
+  {{#each licenses}}
+  <div class="license">
+    <h3>{{name}}</h3>
+    <ul>
+      {{#each used_by}}<li>{{crate.name}} {{crate.version}}</li>
+      {{/each}}
+    </ul>
+    <pre>{{text}}</pre>
+  </div>
+  {{/each}}
+
+  <h2>Marken</h2>
+  <p>Apple Music ist eine Marke der Apple Inc. Discord ist eine Marke der Discord Inc. Trackbeam ist nicht mit diesen Unternehmen verbunden.</p>
+</main>
+</body>
+</html>

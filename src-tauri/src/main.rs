@@ -369,6 +369,10 @@ fn main() {
             let handle = app.handle().clone();
             build_tray(&handle, config.enabled)?;
             ask_autostart_once(&handle, &state);
+            // Used by CI to take screenshots of the settings window.
+            if std::env::var_os("TRACKBEAM_OPEN_SETTINGS").is_some() {
+                open_settings(&handle);
+            }
             std::thread::spawn(move || poll_loop(handle, state));
             Ok(())
         })

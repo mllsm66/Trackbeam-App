@@ -2,8 +2,13 @@ name: Build
 
 on:
   push:
+    branches: ["**"]
+    tags: ["v*"]
   pull_request:
   workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   build:
@@ -31,6 +36,14 @@ jobs:
         with:
           workspaces: src-tauri
 
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: cargo-about
+
+      - name: Third-party licenses
+        working-directory: src-tauri
+        run: cargo about generate about.hbs -o ../ui/third-party-licenses.html
+
       - name: Tests
         working-directory: src-tauri
         run: cargo test
@@ -42,11 +55,66 @@ jobs:
         working-directory: src-tauri
         run: tauri build ${{ matrix.build_args }}
 
+      - name: Collect installers
+        shell: bash
+        run: |
+          mkdir dist
+          if [ "$RUNNER_OS" = "macOS" ]; then
+            cp src-tauri/target/universal-apple-darwin/release/bundle/dmg/*.dmg dist/Trackbeam-macOS.dmg
+          else
+            cp src-tauri/target/release/bundle/nsis/*.exe dist/Trackbeam-Windows-Setup.exe
+            cp src-tauri/target/release/bundle/msi/*.msi dist/Trackbeam-Windows.msi
+          fi
+          cp ui/third-party-licenses.html dist/
+
       - uses: actions/upload-artifact@v4
         with:
           name: Trackbeam-${{ runner.os }}
-          path: |
-            src-tauri/target/**/release/bundle/dmg/*.dmg
-            src-tauri/target/**/release/bundle/nsis/*.exe
-            src-tauri/target/**/release/bundle/msi/*.msi
+          path: dist/
           if-no-files-found: error
+
+      - name: Screenshots (macOS)
+        if: runner.os == 'macOS'
+        continue-on-error: true
+        run: |
+          APP=src-tauri/target/universal-apple-darwin/release/bundle/macos/Trackbeam.app/Contents/MacOS/trackbeam
+          mkdir -p shots
+          "$APP" & PID=$!; sleep 10; screencapture -x shots/macos-first-run.png; kill $PID; sleep 2
+          CFG="$HOME/Library/Application Support/io.github.mllsm66.trackbeam"
+          mkdir -p "$CFG"; echo '{"autostart_asked":true}' > "$CFG/config.json"
+          TRACKBEAM_OPEN_SETTINGS=1 "$APP" & PID=$!; sleep 10; screencapture -x shots/macos-settings.png; kill $PID
+
+      - name: Screenshots (Windows)
+        if: runner.os == 'Windows'
+        continue-on-error: true
+        shell: pwsh
+        run: |
+          Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+          function Shot($path) {
+            $b = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
+            $bmp = New-Object System.Drawing.Bitmap $b.Width, $b.Height
+            [System.Drawing.Graphics]::FromImage($bmp).CopyFromScreen($b.Location, [System.Drawing.Point]::Empty, $b.Size)
+            $bmp.Save($path)
+          }
+          $app = "src-tauri\target\release\trackbeam.exe"
+          New-Item -ItemType Directory -Force shots | Out-Null
+          $p = Start-Process $app -PassThru; Start-Sleep 12; Shot "shots\windows-first-run.png"; Stop-Process $p -Force; Start-Sleep 2
+          $cfg = "$env:APPDATA\io.github.mllsm66.trackbeam"
+          New-Item -ItemType Directory -Force $cfg | Out-Null
+          '{"autostart_asked":true}' | Set-Content "$cfg\config.json"
+          $env:TRACKBEAM_OPEN_SETTINGS = "1"
+          $p = Start-Process $app -PassThru; Start-Sleep 12; Shot "shots\windows-settings.png"; Stop-Process $p -Force
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        continue-on-error: true
+        with:
+          name: screenshots-${{ runner.os }}
+          path: shots/
+          if-no-files-found: ignore
+
+      - name: Publish release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*
