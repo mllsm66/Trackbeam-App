@@ -51,7 +51,9 @@ jobs:
 
       - name: Third-party licenses
         working-directory: src-tauri
-        run: cargo about generate about.hbs -o ../ui/third-party-licenses.html
+        run: |
+          cargo about generate about.hbs -o ../ui/third-party-licenses.html
+          cd .. && python3 scripts/append_notices.py ui/third-party-licenses.html
 
       - name: Tests
         working-directory: src-tauri

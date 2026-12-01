@@ -28,6 +28,8 @@
     ],
     "macOS": {
       "minimumSystemVersion": "12.0"
-    }
+    },
+    "license": "MIT",
+    "licenseFile": "../LICENSE"
   }
 }

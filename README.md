@@ -35,7 +35,7 @@ Oben: Einstellungen. Unten: die Frage beim ersten Start. Die Bilder entstehen au
 | Anzeige in Discord | Rich Presence über die lokale Discord-App | gleich |
 | Cover und Link | Apples öffentliche iTunes-Such-API | gleich |
 
-Es werden nur öffentliche Schnittstellen genutzt. Trackbeam sammelt keine Daten. Die einzige Anfrage ins Internet geht an Apples Such-API (Interpret und Titel), um Cover und Link zu finden. Das Cover wird nur verlinkt, nicht gespeichert.
+Es werden nur öffentliche Schnittstellen genutzt. Trackbeam sammelt keine Daten. Die einzige Anfrage ins Internet geht an Apples Such-API (Interpret und Titel), um Cover und Link zu finden. Das Cover wird nur verlinkt, nicht gespeichert, und – wie Apples Nutzungsbedingungen für die Such-API es verlangen – nur zusammen mit dem Link „Auf Apple Music anhören“ gezeigt. Wer den Button in den Einstellungen abschaltet, bekommt statt des Covers das Trackbeam-Symbol.
 
 ## Einrichtung (nur einmal, nur für den Entwickler)
 
@@ -73,6 +73,7 @@ npm install -g @tauri-apps/cli@2
 cd src-tauri
 cargo install cargo-about   # einmalig
 cargo about generate about.hbs -o ../ui/third-party-licenses.html
+(cd .. && python3 scripts/append_notices.py ui/third-party-licenses.html)
 cargo test
 tauri dev      # zum Ausprobieren
 tauri build    # Installer bauen
@@ -98,7 +99,14 @@ docs/screenshots/    Screenshots aus dem Build
 
 Trackbeam steht unter der MIT-Lizenz – siehe [LICENSE](LICENSE).
 
-Die Lizenzen aller mitgelieferten Open-Source-Bibliotheken stehen in [`ui/third-party-licenses.html`](ui/third-party-licenses.html). Die Datei ist in die App eingebaut (Einstellungen → „Lizenzen“) und liegt jedem Release bei. Sie wird bei jedem Build mit [cargo-about](https://github.com/EmbarkStudios/cargo-about) neu erzeugt; der Build bricht ab, falls eine Bibliothek eine nicht freigegebene Lizenz hat (Liste in `src-tauri/about.toml`).
+Die Lizenzen aller mitgelieferten Open-Source-Bibliotheken stehen in [`ui/third-party-licenses.html`](ui/third-party-licenses.html). Die Datei ist in die App eingebaut (Einstellungen → „Lizenzen“) und liegt jedem Release bei. Sie wird bei jedem Build neu erzeugt und enthält:
+
+- die Lizenztexte aller Rust-Bibliotheken ([cargo-about](https://github.com/EmbarkStudios/cargo-about)); der Build bricht ab, falls eine Bibliothek eine nicht freigegebene Lizenz hat (Liste in `src-tauri/about.toml`),
+- alle NOTICE-Dateien der Bibliotheken (`scripts/append_notices.py`),
+- die Hinweise zur Rust-Standardbibliothek und zum unter Windows eingebundenen Microsoft WebView2 Loader (BSD-3-Clause),
+- die Fundstelle des Quellcodes jeder Bibliothek (wichtig für die MPL-2.0).
+
+Die Installer zeigen außerdem die MIT-Lizenz von Trackbeam an.
 
 ## Hinweise
 

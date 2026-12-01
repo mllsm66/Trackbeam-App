@@ -218,8 +218,12 @@ fn text(s: &str) -> Option<String> {
 }
 
 fn activity(track: &Track, config: &Config, lookup: &artwork::Lookup, start_ms: i64) -> Value {
+    // Apple's Search API terms allow cover art only to promote store content,
+    // so the cover is shown only together with the "on Apple Music" link.
+    let link = lookup.track_url.as_ref().filter(|_| config.show_button);
+    let cover = lookup.artwork_url.as_deref().filter(|_| link.is_some());
     let mut assets = json!({
-        "large_image": lookup.artwork_url.as_deref().unwrap_or(brand::DISCORD_ICON_KEY),
+        "large_image": cover.unwrap_or(brand::DISCORD_ICON_KEY),
         "small_image": brand::DISCORD_ICON_KEY,
         "small_text": if track.playing { APP_NAME } else { "Pausiert" },
     });
@@ -247,10 +251,8 @@ fn activity(track: &Track, config: &Config, lookup: &artwork::Lookup, start_ms: 
             "end": start_ms + (track.duration_s * 1000.0) as i64,
         });
     }
-    if config.show_button {
-        if let Some(url) = &lookup.track_url {
-            activity["buttons"] = json!([{ "label": brand::LISTEN_BUTTON_LABEL, "url": url }]);
-        }
+    if let Some(url) = link {
+        activity["buttons"] = json!([{ "label": brand::LISTEN_BUTTON_LABEL, "url": url }]);
     }
     activity
 }
@@ -419,5 +421,11 @@ mod tests {
         assert_eq!(a["timestamps"]["end"], 201_000);
         assert_eq!(a["buttons"][0]["label"], brand::LISTEN_BUTTON_LABEL);
         assert_eq!(a["assets"]["large_image"], "https://example.com/a.jpg");
+
+        // Without the Apple Music link, no cover either.
+        let config = Config { show_button: false, ..Config::default() };
+        let b = activity(&track, &config, &lookup, 1_000);
+        assert_eq!(b["assets"]["large_image"], brand::DISCORD_ICON_KEY);
+        assert!(b.get("buttons").is_none());
     }
 }
