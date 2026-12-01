@@ -47,7 +47,7 @@ SOFTWARE.</pre>
   </div>
 
   <h2>Open-Source-Bibliotheken</h2>
-  <p>Trackbeam enthält die folgenden Bibliotheken. Die Rust-Standardbibliothek steht unter MIT oder Apache-2.0; beide Texte stehen unten.</p>
+  <p>Trackbeam enthält die folgenden Bibliotheken. Die Rust-Standardbibliothek steht unter MIT oder Apache-2.0; beide Texte stehen unten. Alle Bibliotheken werden unverändert verwendet; ihr Quellcode ist auf crates.io unter der jeweils genannten Adresse verfügbar.</p>
   <ul>
     {{#each overview}}<li>{{name}} ({{count}})</li>
     {{/each}}
@@ -57,7 +57,7 @@ SOFTWARE.</pre>
   <div class="license">
     <h3>{{name}}</h3>
     <ul>
-      {{#each used_by}}<li>{{crate.name}} {{crate.version}}</li>
+      {{#each used_by}}<li>{{crate.name}} {{crate.version}} – Quellcode: crates.io/crates/{{crate.name}}/{{crate.version}}</li>
       {{/each}}
     </ul>
     <pre>{{text}}</pre>
