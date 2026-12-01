@@ -6,6 +6,15 @@ on:
     tags: ["v*"]
   pull_request:
   workflow_dispatch:
+    inputs:
+      version:
+        description: "Als Release veröffentlichen, z. B. v0.1.0 (leer = nur bauen)"
+        required: false
+        default: ""
+      share_screenshots:
+        description: "Screenshots und Lizenzdatei in Branches ci-output-* ablegen"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -114,8 +123,8 @@ jobs:
           path: shots/
           if-no-files-found: ignore
 
-      - name: Share screenshots and license file (manual runs only)
-        if: github.event_name == 'workflow_dispatch'
+      - name: Share screenshots and license file
+        if: inputs.share_screenshots
         continue-on-error: true
         shell: bash
         run: |
@@ -129,7 +138,18 @@ jobs:
           git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD
 
       - name: Publish release
-        if: startsWith(github.ref, 'refs/tags/v')
+        if: startsWith(github.ref, 'refs/tags/v') || inputs.version != ''
         uses: softprops/action-gh-release@v2
         with:
+          tag_name: ${{ inputs.version || github.ref_name }}
+          name: Trackbeam ${{ inputs.version || github.ref_name }}
+          target_commitish: ${{ github.sha }}
           files: dist/*
+
+      - name: Remove CI output branches
+        if: inputs.version != '' && runner.os == 'macOS'
+        continue-on-error: true
+        run: |
+          for b in ci-output-macOS ci-output-Windows; do
+            git push "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" --delete "$b" || true
+          done
