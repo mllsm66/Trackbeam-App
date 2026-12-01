@@ -60,7 +60,9 @@ Die Dateien liegen unter [Releases](https://github.com/mllsm66/Trackbeam-App/rel
 
 ## Neue Version veröffentlichen
 
-Einen Tag `v…` pushen, z. B. `git tag v0.1.1 && git push origin v0.1.1`. Der Build legt dann automatisch ein Release mit den Installern an; die Download-Links oben zeigen immer auf die neueste Version.
+Auf GitHub unter *Actions → Build → Run workflow* eine Version eintragen (z. B. `v0.1.1`) und starten. Alternativ einen Tag `v…` pushen. Der Build legt dann automatisch ein Release mit den Installern und der Lizenzliste an; die Download-Links oben zeigen immer auf die neueste Version.
+
+Vorher die Versionsnummer in `src-tauri/tauri.conf.json` und `src-tauri/Cargo.toml` anpassen.
 
 ## Selbst bauen
 
