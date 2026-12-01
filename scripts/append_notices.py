@@ -24,7 +24,7 @@ for pkg in sorted(meta["packages"], key=lambda p: (p["name"], p["version"])):
     folder = pathlib.Path(pkg["manifest_path"]).parent
     for f in sorted(folder.iterdir()):
         if f.is_file() and f.name.upper().startswith("NOTICE"):
-            notices.append((pkg["name"], pkg["version"], f.read_text(errors="replace")))
+            notices.append((pkg["name"], pkg["version"], f.read_text(encoding="utf-8", errors="replace")))
 
 if notices:
     section = "<h2>NOTICE-Dateien</h2>\n" + "\n".join(
@@ -35,8 +35,8 @@ else:
     section = "<h2>NOTICE-Dateien</h2>\n<p>Keine der Bibliotheken enthält eine NOTICE-Datei.</p>"
 
 page = pathlib.Path(sys.argv[1])
-text = page.read_text()
+text = page.read_text(encoding="utf-8")
 if "<!-- NOTICES -->" not in text:
     sys.exit("placeholder <!-- NOTICES --> missing")
-page.write_text(text.replace("<!-- NOTICES -->", section))
+page.write_text(text.replace("<!-- NOTICES -->", section), encoding="utf-8")
 print(f"{len(notices)} NOTICE file(s):", ", ".join(f"{n} {v}" for n, v, _ in notices))
