@@ -357,6 +357,7 @@ fn main() {
 
             let config_path = app.path().app_config_dir()?.join("config.json");
             let config = Config::load(&config_path);
+            eprintln!("config: {} -> {:?}", config_path.display(), config);
             let state: State = Arc::new(Shared {
                 config: Mutex::new(config.clone()),
                 config_path,

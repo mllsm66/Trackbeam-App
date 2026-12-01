@@ -82,7 +82,7 @@ jobs:
           "$APP" & PID=$!; sleep 10; screencapture -x shots/macos-first-run.png; kill -9 $PID; pkill -9 -f Trackbeam.app || true; sleep 3
           CFG="$HOME/Library/Application Support/io.github.mllsm66.trackbeam"
           mkdir -p "$CFG"; echo '{"autostart_asked":true}' > "$CFG/config.json"
-          TRACKBEAM_OPEN_SETTINGS=1 "$APP" & PID=$!; sleep 10; screencapture -x shots/macos-settings.png; kill -9 $PID
+          TRACKBEAM_OPEN_SETTINGS=1 "$APP" 2> shots/macos-log.txt & PID=$!; sleep 10; screencapture -x shots/macos-settings.png; kill -9 $PID; ls -la "$CFG" >> shots/macos-log.txt; ps aux | grep -i trackbeam >> shots/macos-log.txt
 
       - name: Screenshots (Windows)
         if: runner.os == 'Windows'
