@@ -79,10 +79,10 @@ jobs:
         run: |
           APP=src-tauri/target/universal-apple-darwin/release/bundle/macos/Trackbeam.app/Contents/MacOS/trackbeam
           mkdir -p shots
-          "$APP" & PID=$!; sleep 10; screencapture -x shots/macos-first-run.png; kill $PID; sleep 2
+          "$APP" & PID=$!; sleep 10; screencapture -x shots/macos-first-run.png; kill -9 $PID; pkill -9 -f Trackbeam.app || true; sleep 3
           CFG="$HOME/Library/Application Support/io.github.mllsm66.trackbeam"
           mkdir -p "$CFG"; echo '{"autostart_asked":true}' > "$CFG/config.json"
-          TRACKBEAM_OPEN_SETTINGS=1 "$APP" & PID=$!; sleep 10; screencapture -x shots/macos-settings.png; kill $PID
+          TRACKBEAM_OPEN_SETTINGS=1 "$APP" & PID=$!; sleep 10; screencapture -x shots/macos-settings.png; kill -9 $PID
 
       - name: Screenshots (Windows)
         if: runner.os == 'Windows'
