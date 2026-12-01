@@ -1,8 +1,31 @@
-# Trackbeam
+<p align="center">
+  <img src="src-tauri/icons/128x128@2x.png" width="128" height="128" alt="Trackbeam-Logo">
+</p>
 
-Zeigt in Discord, was du gerade in Apple Music hörst – wie die Spotify-Verknüpfung, nur für Apple Music. Läuft auf macOS und Windows als kleines Symbol in der Menüleiste bzw. im Infobereich.
+<h1 align="center">Trackbeam</h1>
+
+<p align="center">Zeigt in Discord, was du gerade in Apple Music hörst – für macOS und Windows.</p>
+
+<p align="center">
+  <a href="https://github.com/mllsm66/Trackbeam-App/releases/latest/download/Trackbeam-macOS.dmg"><b>⬇ Download für macOS</b></a>
+  &nbsp;·&nbsp;
+  <a href="https://github.com/mllsm66/Trackbeam-App/releases/latest/download/Trackbeam-Windows-Setup.exe"><b>⬇ Download für Windows</b></a>
+  &nbsp;·&nbsp;
+  <a href="https://github.com/mllsm66/Trackbeam-App/releases/latest">Alle Versionen</a>
+</p>
+
+Trackbeam funktioniert wie die Spotify-Verknüpfung in Discord, nur für Apple Music. Die App läuft als kleines Symbol in der Menüleiste (macOS) bzw. im Infobereich (Windows).
 
 Deine Freunde sehen „Hört Trackbeam“ mit Songtitel, Interpret, Albumcover, Fortschrittsbalken und einem Button „Auf Apple Music anhören“. In der Mitgliederliste steht direkt der Songtitel.
+
+## Screenshots
+
+| macOS | Windows |
+|---|---|
+| <img src="docs/screenshots/macos-settings.png" width="380" alt="Einstellungen unter macOS"> | <img src="docs/screenshots/windows-settings.png" width="380" alt="Einstellungen unter Windows"> |
+| <img src="docs/screenshots/macos-first-run.png" width="260" alt="Autostart-Frage unter macOS"> | <img src="docs/screenshots/windows-first-run.png" width="380" alt="Autostart-Frage unter Windows"> |
+
+Oben: Einstellungen. Unten: die Frage beim ersten Start. Die Bilder entstehen automatisch beim Build.
 
 ## So funktioniert es
 
@@ -24,16 +47,20 @@ Nutzer müssen nichts einrichten: Die Discord-App-ID steckt im fertigen Build, a
    - in `src-tauri/src/brand.rs` bei `DISCORD_CLIENT_ID` eintragen, oder
    - im GitHub-Repo unter *Settings → Secrets and variables → Actions → Variables* die Variable `TRACKBEAM_DISCORD_CLIENT_ID` anlegen. Die automatischen Builds nutzen sie dann.
 
-## Herunterladen
+## Installieren
 
-Jeder Push baut die App automatisch (GitHub Actions → „Build“). Unter dem jeweiligen Lauf liegen bei *Artifacts* die Dateien:
+- **macOS** (Apple Silicon und Intel, ab macOS 12): `Trackbeam-macOS.dmg` öffnen und Trackbeam in den Programme-Ordner ziehen.
+- **Windows** (10 und 11): `Trackbeam-Windows-Setup.exe` ausführen. Alternativ gibt es `Trackbeam-Windows.msi`.
 
-- **macOS:** `.dmg` (Apple Silicon und Intel)
-- **Windows:** `.exe`-Installer oder `.msi`
+Die Dateien liegen unter [Releases](https://github.com/mllsm66/Trackbeam-App/releases/latest).
 
 **Erster Start auf dem Mac:** Die App ist nicht von Apple notarisiert. Beim ersten Mal mit Rechtsklick → *Öffnen* starten. macOS fragt dann, ob Trackbeam die Musik-App steuern darf: erlauben, sonst kann der Titel nicht gelesen werden.
 
 **Erster Start allgemein:** Trackbeam fragt einmal, ob es beim Anmelden automatisch starten soll. Änderbar jederzeit in den Einstellungen.
+
+## Neue Version veröffentlichen
+
+Einen Tag `v…` pushen, z. B. `git tag v0.1.1 && git push origin v0.1.1`. Der Build legt dann automatisch ein Release mit den Installern an; die Download-Links oben zeigen immer auf die neueste Version.
 
 ## Selbst bauen
 
@@ -42,6 +69,8 @@ Voraussetzungen: [Rust](https://rustup.rs), Node.js und die [Tauri-Voraussetzung
 ```sh
 npm install -g @tauri-apps/cli@2
 cd src-tauri
+cargo install cargo-about   # einmalig
+cargo about generate about.hbs -o ../ui/third-party-licenses.html
 cargo test
 tauri dev      # zum Ausprobieren
 tauri build    # Installer bauen
@@ -58,12 +87,16 @@ src-tauri/src/
   artwork.rs         Cover und Link über die iTunes-Such-API
   config.rs          Einstellungen
   brand.rs           Name, Discord-App-ID, Texte – alles an einer Stelle
+src-tauri/about.*    Erzeugung der Drittanbieter-Lizenzen
 assets/              Symbol-Quellen und Discord-Bild
+docs/screenshots/    Screenshots aus dem Build
 ```
 
 ## Lizenz
 
-MIT – siehe [LICENSE](LICENSE).
+Trackbeam steht unter der MIT-Lizenz – siehe [LICENSE](LICENSE).
+
+Die Lizenzen aller mitgelieferten Open-Source-Bibliotheken stehen in [`ui/third-party-licenses.html`](ui/third-party-licenses.html). Die Datei ist in die App eingebaut (Einstellungen → „Lizenzen“) und liegt jedem Release bei. Sie wird bei jedem Build mit [cargo-about](https://github.com/EmbarkStudios/cargo-about) neu erzeugt; der Build bricht ab, falls eine Bibliothek eine nicht freigegebene Lizenz hat (Liste in `src-tauri/about.toml`).
 
 ## Hinweise
 
