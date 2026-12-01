@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <title>Trackbeam – Einstellungen</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <section>
+      <h2>Start</h2>
+      <div class="group">
+        <label class="row">
+          <span>Beim Anmelden starten</span>
+          <input type="checkbox" role="switch" id="autostart">
+        </label>
+      </div>
+    </section>
+
+    <section>
+      <h2>Discord-Status</h2>
+      <div class="group">
+        <label class="row">
+          <span>Status teilen</span>
+          <input type="checkbox" role="switch" id="enabled">
+        </label>
+        <label class="row">
+          <span>Bei Pause ausblenden</span>
+          <input type="checkbox" role="switch" id="hide_on_pause">
+        </label>
+        <label class="row">
+          <span>In der Mitgliederliste zeigen</span>
+          <select id="status_line">
+            <option value="song">Songtitel</option>
+            <option value="artist">Interpret</option>
+            <option value="app">„Trackbeam“</option>
+          </select>
+        </label>
+        <label class="row">
+          <span>Button „Auf Apple Music anhören“</span>
+          <input type="checkbox" role="switch" id="show_button">
+        </label>
+      </div>
+    </section>
+
+    <p class="status" id="status" aria-live="polite"><span class="dot"></span><span id="status-text">Prüfe …</span></p>
+
+    <footer>
+      Trackbeam 0.1 · Nicht mit Apple oder Discord verbunden.<br>
+      Apple Music ist eine Marke der Apple Inc. Discord ist eine Marke der Discord Inc.
+    </footer>
+  </main>
+  <script src="main.js"></script>
+</body>
+</html>
