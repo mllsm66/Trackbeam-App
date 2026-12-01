@@ -95,7 +95,7 @@ fn open_settings(app: &AppHandle) {
     }
     let _ = WebviewWindowBuilder::new(app, "settings", WebviewUrl::App("index.html".into()))
         .title(format!("{APP_NAME} – Einstellungen"))
-        .inner_size(460.0, 600.0)
+        .inner_size(460.0, 520.0)
         .resizable(false)
         .center()
         .focused(true)
@@ -357,7 +357,6 @@ fn main() {
 
             let config_path = app.path().app_config_dir()?.join("config.json");
             let config = Config::load(&config_path);
-            eprintln!("config: {} -> {:?}", config_path.display(), config);
             let state: State = Arc::new(Shared {
                 config: Mutex::new(config.clone()),
                 config_path,
