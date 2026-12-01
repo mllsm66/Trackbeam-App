@@ -3,6 +3,7 @@ name = "trackbeam"
 version = "0.1.0"
 description = "Shows what you play in Apple Music as your Discord status"
 edition = "2021"
+license = "MIT"
 publish = false
 
 [build-dependencies]

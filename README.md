@@ -14,7 +14,9 @@ Deine Freunde sehen „Hört Trackbeam“ mit Songtitel, Interpret, Albumcover, 
 
 Es werden nur öffentliche Schnittstellen genutzt. Trackbeam sammelt keine Daten. Die einzige Anfrage ins Internet geht an Apples Such-API (Interpret und Titel), um Cover und Link zu finden. Das Cover wird nur verlinkt, nicht gespeichert.
 
-## Einrichtung (einmalig)
+## Einrichtung (nur einmal, nur für den Entwickler)
+
+Nutzer müssen nichts einrichten: Die Discord-App-ID steckt im fertigen Build, alle Nutzer teilen sich dieselbe Discord-Anwendung.
 
 1. **Discord-Anwendung anlegen:** Auf <https://discord.com/developers/applications> „New Application“ und den Namen `Trackbeam` vergeben. Discord zeigt diesen Namen in „Hört …“.
 2. **Symbol hochladen:** In der Anwendung unter *Rich Presence → Art Assets* die Datei `assets/discord-icon.png` mit dem Namen `trackbeam` hochladen.
@@ -58,6 +60,10 @@ src-tauri/src/
   brand.rs           Name, Discord-App-ID, Texte – alles an einer Stelle
 assets/              Symbol-Quellen und Discord-Bild
 ```
+
+## Lizenz
+
+MIT – siehe [LICENSE](LICENSE).
 
 ## Hinweise
 
