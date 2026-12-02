@@ -20,6 +20,12 @@ Deine Freunde sehen „Hört Trackbeam“ mit Songtitel, Interpret, Fortschritts
 
 ## Screenshots
 
+**So sehen es deine Freunde in Discord** (Cover hier unkenntlich gemacht):
+
+<img src="docs/screenshots/discord-profile.png" width="436" alt="Discord-Profil mit „Hört Trackbeam zu“">
+
+**Die App:**
+
 | macOS | Windows |
 |---|---|
 | <img src="docs/screenshots/macos-settings.png" width="380" alt="Einstellungen unter macOS"> | <img src="docs/screenshots/windows-settings.png" width="380" alt="Einstellungen unter Windows"> |
@@ -35,7 +41,13 @@ Oben: Einstellungen. Unten: die Frage beim ersten Start.
 | Anzeige in Discord | Rich Presence über die lokale Discord-App | gleich |
 | Cover und Link | Apples öffentliche iTunes-Such-API | gleich |
 
-Es werden nur öffentliche Schnittstellen genutzt. Trackbeam sammelt keine Daten. Die einzige Anfrage ins Internet geht an Apples Such-API (Interpret und Titel), um den Link zum Song zu finden – und, falls eingeschaltet, das Cover. Das Cover wird nur verlinkt, nicht gespeichert, und nur zusammen mit dem Link „Auf Apple Music anhören“ gezeigt, wie es Apples Nutzungsbedingungen für die Such-API verlangen.
+## Datenschutz
+
+- Trackbeam hat keine eigenen Server, kein Konto und sammelt keine Daten. Es gibt keine Statistik oder Telemetrie.
+- **An Discord:** Titel, Interpret, Album und Spielzeit gehen über die lokale Discord-App an Discord – das ist der Zweck der App. Abschaltbar im Menü („Status teilen“, „Für 1 Stunde pausieren“).
+- **An Apple:** Bei jedem Songwechsel fragt Trackbeam Apples öffentliche Such-API (itunes.apple.com) nach Interpret und Titel, um den Link „Auf Apple Music anhören“ und gegebenenfalls das Cover zu finden. Ist der Button ausgeschaltet, gibt es keine Anfrage an Apple.
+- Das Cover wird nur verlinkt, nie gespeichert, und – wie es Apples Nutzungsbedingungen verlangen – nur zusammen mit dem Link zu Apple Music angezeigt.
+- Gespeichert werden nur deine Einstellungen, lokal auf deinem Rechner.
 
 ## Installieren
 
@@ -43,6 +55,10 @@ Es werden nur öffentliche Schnittstellen genutzt. Trackbeam sammelt keine Daten
 - **Windows** (10 und 11): `Trackbeam-Windows-Setup.exe` ausführen. Alternativ gibt es `Trackbeam-Windows.msi`.
 
 Die Dateien liegen unter [Releases](https://github.com/mllsm66/Trackbeam-App/releases/latest).
+
+**Prüfsumme (optional):** Jedes Release enthält SHA-256-Prüfsummen (`SHA256-macOS.txt`, `SHA256-Windows.txt`), mit denen du prüfen kannst, dass die Datei unverändert ist.
+
+**Updates:** Trackbeam aktualisiert sich nicht selbst. Neue Versionen findest du unter [Releases](https://github.com/mllsm66/Trackbeam-App/releases/latest).
 
 **Voraussetzungen:** die Discord-Desktop-App (nicht Discord im Browser) mit eingeschaltetem Aktivitätsstatus (*Einstellungen → Aktivitätsprivatsphäre*) und die Apple-Music-App.
 

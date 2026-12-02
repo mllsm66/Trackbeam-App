@@ -76,6 +76,12 @@ jobs:
             cp src-tauri/target/release/bundle/msi/*.msi dist/Trackbeam-Windows.msi
           fi
           cp ui/third-party-licenses.html dist/
+          cd dist
+          if [ "$RUNNER_OS" = "macOS" ]; then
+            shasum -a 256 Trackbeam-macOS.dmg > SHA256-macOS.txt
+          else
+            sha256sum Trackbeam-Windows-Setup.exe Trackbeam-Windows.msi > SHA256-Windows.txt
+          fi
 
       - uses: actions/upload-artifact@v4
         with:

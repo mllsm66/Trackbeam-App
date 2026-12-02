@@ -264,6 +264,8 @@ fn poll_loop(app: AppHandle, state: State) {
     let mut shown: Option<(String, bool, i64)> = None;
     let mut sent_at = Instant::now();
     let mut cleared = false;
+    // (track key + whether the link is wanted, result). No request to Apple
+    // at all while the "Auf Apple Music anhören" button is switched off.
     let mut cache: Option<(String, artwork::Lookup)> = None;
     let mut menu_text = (String::new(), String::new());
 
@@ -287,9 +289,14 @@ fn poll_loop(app: AppHandle, state: State) {
                     None => true,
                 };
                 if changed || force || !discord.connected() || sent_at.elapsed() > REFRESH_INTERVAL {
-                    if cache.as_ref().map(|(k, _)| k) != Some(&key) {
-                        let found = artwork::lookup(&t.artist, &t.title, &t.album, brand::STORE_COUNTRY);
-                        cache = Some((key.clone(), found));
+                    let cache_key = format!("{key}\u{1f}{}", config.show_button);
+                    if cache.as_ref().map(|(k, _)| k) != Some(&cache_key) {
+                        let found = if config.show_button {
+                            artwork::lookup(&t.artist, &t.title, &t.album, brand::STORE_COUNTRY)
+                        } else {
+                            artwork::Lookup::default()
+                        };
+                        cache = Some((cache_key, found));
                     }
                     let lookup = &cache.as_ref().unwrap().1;
                     let ok = discord.set_activity(Some(activity(t, &config, lookup, start_ms))).is_ok();
