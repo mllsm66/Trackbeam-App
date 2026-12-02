@@ -1,6 +1,6 @@
 const { invoke } = window.__TAURI__.core;
 
-const toggles = ["enabled", "hide_on_pause", "show_button"];
+const toggles = ["enabled", "hide_on_pause", "show_button", "show_cover"];
 const el = (id) => document.getElementById(id);
 let config;
 
@@ -9,9 +9,16 @@ async function load() {
   for (const key of toggles) el(key).checked = config[key];
   el("status_line").value = config.status_line;
   el("autostart").checked = await invoke("get_autostart");
+  syncCover();
+}
+
+// Apple's terms allow covers only next to the Apple Music link.
+function syncCover() {
+  el("show_cover").disabled = !el("show_button").checked;
 }
 
 function save() {
+  syncCover();
   for (const key of toggles) config[key] = el(key).checked;
   config.status_line = el("status_line").value;
   invoke("set_config", { config });

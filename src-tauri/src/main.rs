@@ -95,7 +95,7 @@ fn open_settings(app: &AppHandle) {
     }
     let _ = WebviewWindowBuilder::new(app, "settings", WebviewUrl::App("index.html".into()))
         .title(format!("{APP_NAME} – Einstellungen"))
-        .inner_size(460.0, 520.0)
+        .inner_size(460.0, 580.0)
         .resizable(false)
         .center()
         .focused(true)
@@ -221,7 +221,7 @@ fn activity(track: &Track, config: &Config, lookup: &artwork::Lookup, start_ms: 
     // Apple's Search API terms allow cover art only to promote store content,
     // so the cover is shown only together with the "on Apple Music" link.
     let link = lookup.track_url.as_ref().filter(|_| config.show_button);
-    let cover = lookup.artwork_url.as_deref().filter(|_| link.is_some());
+    let cover = lookup.artwork_url.as_deref().filter(|_| config.show_cover && link.is_some());
     let mut assets = json!({
         "large_image": cover.unwrap_or(brand::DISCORD_ICON_KEY),
         "small_image": brand::DISCORD_ICON_KEY,
@@ -415,7 +415,13 @@ mod tests {
             artwork_url: Some("https://example.com/a.jpg".into()),
             track_url: Some("https://music.apple.com/x".into()),
         };
-        let a = activity(&track, &Config::default(), &lookup, 1_000);
+        // Covers are off by default.
+        let plain = activity(&track, &Config::default(), &lookup, 1_000);
+        assert_eq!(plain["assets"]["large_image"], brand::DISCORD_ICON_KEY);
+        assert_eq!(plain["buttons"][0]["label"], brand::LISTEN_BUTTON_LABEL);
+
+        let with_cover = Config { show_cover: true, ..Config::default() };
+        let a = activity(&track, &with_cover, &lookup, 1_000);
         assert_eq!(a["type"], 2);
         assert_eq!(a["status_display_type"], 2);
         assert_eq!(a["timestamps"]["end"], 201_000);
@@ -423,7 +429,7 @@ mod tests {
         assert_eq!(a["assets"]["large_image"], "https://example.com/a.jpg");
 
         // Without the Apple Music link, no cover either.
-        let config = Config { show_button: false, ..Config::default() };
+        let config = Config { show_button: false, show_cover: true, ..Config::default() };
         let b = activity(&track, &config, &lookup, 1_000);
         assert_eq!(b["assets"]["large_image"], brand::DISCORD_ICON_KEY);
         assert!(b.get("buttons").is_none());

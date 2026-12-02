@@ -17,6 +17,8 @@ pub struct Config {
     pub hide_on_pause: bool,
     pub status_line: StatusLine,
     pub show_button: bool,
+    /// Off by default: the user decides whether to show album covers.
+    pub show_cover: bool,
     pub autostart_asked: bool,
 }
 
@@ -27,6 +29,7 @@ impl Default for Config {
             hide_on_pause: true,
             status_line: StatusLine::Song,
             show_button: true,
+            show_cover: false,
             autostart_asked: false,
         }
     }
