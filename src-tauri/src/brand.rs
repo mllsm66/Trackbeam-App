@@ -6,10 +6,10 @@ pub const APP_NAME: &str = "Trackbeam";
 /// Application ID from the Discord Developer Portal
 /// (https://discord.com/developers/applications). Discord shows the
 /// application's name in "Listening to <name>", so name it "Trackbeam".
-/// Can be overridden at build time with TRACKBEAM_DISCORD_CLIENT_ID.
+/// Not a secret. Can be overridden at build time with TRACKBEAM_DISCORD_CLIENT_ID.
 pub const DISCORD_CLIENT_ID: &str = match option_env!("TRACKBEAM_DISCORD_CLIENT_ID") {
     Some(id) => id,
-    None => "",
+    None => "1577535212030795927",
 };
 
 /// Name of the image uploaded under "Rich Presence → Art Assets"

@@ -32,8 +32,6 @@ jobs:
             rust_targets: ""
             build_args: ""
     runs-on: ${{ matrix.os }}
-    env:
-      TRACKBEAM_DISCORD_CLIENT_ID: ${{ vars.TRACKBEAM_DISCORD_CLIENT_ID }}
     steps:
       - uses: actions/checkout@v4
 
