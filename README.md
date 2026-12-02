@@ -37,16 +37,6 @@ Oben: Einstellungen. Unten: die Frage beim ersten Start. Die Bilder entstehen au
 
 Es werden nur öffentliche Schnittstellen genutzt. Trackbeam sammelt keine Daten. Die einzige Anfrage ins Internet geht an Apples Such-API (Interpret und Titel), um Cover und Link zu finden. Das Cover wird nur verlinkt, nicht gespeichert, und – wie Apples Nutzungsbedingungen für die Such-API es verlangen – nur zusammen mit dem Link „Auf Apple Music anhören“ gezeigt. Wer den Button in den Einstellungen abschaltet, bekommt statt des Covers das Trackbeam-Symbol.
 
-## Einrichtung (nur einmal, nur für den Entwickler)
-
-Nutzer müssen nichts einrichten: Die Discord-App-ID steckt im fertigen Build, alle Nutzer teilen sich dieselbe Discord-Anwendung.
-
-1. **Discord-Anwendung anlegen:** Auf <https://discord.com/developers/applications> „New Application“ und den Namen `Trackbeam` vergeben. Discord zeigt diesen Namen in „Hört …“.
-2. **Symbol hochladen:** In der Anwendung unter *Rich Presence → Art Assets* die Datei `assets/discord-icon.png` mit dem Namen `trackbeam` hochladen.
-3. **App-ID eintragen:** Die *Application ID* kopieren. Dann entweder
-   - in `src-tauri/src/brand.rs` bei `DISCORD_CLIENT_ID` eintragen, oder
-   - im GitHub-Repo unter *Settings → Secrets and variables → Actions → Variables* die Variable `TRACKBEAM_DISCORD_CLIENT_ID` anlegen. Die automatischen Builds nutzen sie dann.
-
 ## Installieren
 
 - **macOS** (Apple Silicon und Intel, ab macOS 12): `Trackbeam-macOS.dmg` öffnen und Trackbeam in den Programme-Ordner ziehen.

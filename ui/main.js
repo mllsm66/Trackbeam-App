@@ -20,7 +20,7 @@ function save() {
 async function refreshStatus() {
   const s = await invoke("get_status");
   let text;
-  if (s.client_id_missing) text = "Discord-App-ID fehlt (siehe README)";
+  if (s.client_id_missing) text = "Discord-App-ID fehlt";
   else if (!s.discord) text = "Discord nicht gefunden – läuft die Discord-App?";
   else if (s.track) text = `Verbunden mit Discord · ${s.playing ? "Läuft" : "Pausiert"}: ${s.track}`;
   else text = "Verbunden mit Discord · Apple Music spielt gerade nichts";
